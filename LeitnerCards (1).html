@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LeitnerCards">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1A1714">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCI+CiAgPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHJ4PSI0MCIgZmlsbD0iIzFBMTcxNCIvPgogIDxyZWN0IHg9IjE0IiB5PSIxMjAiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0NiIgcng9IjYiIGZpbGw9IiNDNDUwM0EiLz4KICA8cmVjdCB4PSI0NiIgeT0iMTAwIiB3aWR0aD0iMjYiIGhlaWdodD0iNjYiIHJ4PSI2IiBmaWxsPSIjRDQ4NzNBIi8+CiAgPHJlY3QgeD0iNzgiIHk9Ijc4IiB3aWR0aD0iMjYiIGhlaWdodD0iODgiIHJ4PSI2IiBmaWxsPSIjNUJBODVBIi8+CiAgPHJlY3QgeD0iMTEwIiB5PSI1NCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjExMiIgcng9IjYiIGZpbGw9IiM0QTdGRDQiLz4KICA8cmVjdCB4PSIxNDIiIHk9IjI4IiB3aWR0aD0iMjYiIGhlaWdodD0iMTM4IiByeD0iNiIgZmlsbD0iIzhBNUFENCIvPgogIDxyZWN0IHg9IjE4IiB5PSIxMjgiIHdpZHRoPSIxOCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjQpIi8+CiAgPHJlY3QgeD0iNTAiIHk9IjEwOCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNCkiLz4KICA8cmVjdCB4PSI4MiIgeT0iODYiIHdpZHRoPSIxOCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjQpIi8+CiAgPHJlY3QgeD0iMTE0IiB5PSI2MiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNCkiLz4KICA8cmVjdCB4PSIxNDYiIHk9IjM2IiB3aWR0aD0iMTgiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC40KSIvPgo8L3N2Zz4=">
+<title>LeitnerCards</title>
+<style>
+:root{
+  --bg:#F5F0E8;--surface:#FDFBF7;--ink:#1A1714;--ink2:#5A5450;--ink3:#A09B97;
+  --accent:#C4503A;--accent2:#D4873A;--green:#3A8A3A;--blue:#3A6AC4;--purple:#7A3AC4;
+  --b1:#C4503A;--b2:#D4873A;--b3:#5BA85A;--b4:#4A7FD4;--b5:#8A5AD4;
+  --border:rgba(26,23,20,0.13);
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bot:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#18160F;--surface:#221F18;--ink:#EDE8E0;--ink2:#9A9590;--ink3:#5A5450;
+    --border:rgba(237,232,224,0.12);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+.app{display:flex;flex-direction:column;height:100%;padding-top:var(--safe-top)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 12px;border-bottom:0.5px solid var(--border);background:var(--surface);flex-shrink:0}
+nav h1{font-size:20px;font-weight:600;letter-spacing:-0.4px}
+nav h1 span{color:var(--accent)}
+.nav-tabs{display:flex;gap:6px}
+.nav-tabs button{background:none;border:0.5px solid var(--border);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--ink2);cursor:pointer;font-family:inherit;transition:all .15s;white-space:nowrap}
+.nav-tabs button.act{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px calc(16px + var(--safe-bot))}
+.screen{display:none}.screen.on{display:block}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:16px}
+.bx{border-radius:10px;padding:10px 4px;text-align:center;border:0.5px solid var(--border);background:var(--surface)}
+.bx .n{font-size:20px;font-weight:600;line-height:1}
+.bx .l{font-size:10px;color:var(--ink3);margin-top:3px;line-height:1.3}
+.bx.due{border-width:1px}
+.bx1.due{border-color:var(--b1);background:#FEF0EE}.bx1.due .n{color:var(--b1)}
+.bx2.due{border-color:var(--b2);background:#FEF5EE}.bx2.due .n{color:var(--b2)}
+.bx3.due{border-color:var(--b3);background:#EEF7EE}.bx3.due .n{color:var(--b3)}
+.bx4.due{border-color:var(--b4);background:#EEF2FD}.bx4.due .n{color:var(--b4)}
+.bx5.due{border-color:var(--b5);background:#F4EEFD}.bx5.due .n{color:var(--b5)}
+.card{background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:17px;font-weight:600;margin-bottom:6px}
+.card p{font-size:13px;color:var(--ink2);margin-bottom:12px;line-height:1.5}
+button.primary{width:100%;padding:13px;border-radius:10px;border:none;background:var(--ink);color:var(--bg);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;margin-bottom:8px;transition:opacity .15s;-webkit-appearance:none}
+button.primary:active{opacity:.75}
+button.primary:disabled{opacity:.3;cursor:default}
+button.secondary{width:100%;padding:12px;border-radius:10px;border:0.5px solid var(--border);background:transparent;color:var(--ink);font-family:inherit;font-size:15px;cursor:pointer;margin-bottom:8px;transition:background .15s;-webkit-appearance:none}
+button.secondary:active{background:var(--bg)}
+button.danger{width:100%;padding:12px;border-radius:10px;border:0.5px solid rgba(196,80,58,.4);background:transparent;color:var(--accent);font-family:inherit;font-size:15px;cursor:pointer;margin-bottom:8px;-webkit-appearance:none}
+button.danger:active{background:#FEF0EE}
+.study-wrap{display:flex;flex-direction:column;height:100%}
+.study-hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-shrink:0}
+.back-btn{background:none;border:none;font-size:22px;cursor:pointer;color:var(--ink2);padding:4px 8px 4px 0;-webkit-appearance:none}
+.pbar{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.pfill{height:100%;background:var(--ink);border-radius:2px;transition:width .3s}
+.pcnt{font-size:13px;color:var(--ink2);white-space:nowrap}
+.flip-outer{perspective:1000px;width:100%;margin-bottom:14px;cursor:pointer;user-select:none;-webkit-user-select:none;flex-shrink:0}
+.flip-inner{width:100%;height:210px;position:relative;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.4,0,.2,1)}
+.flip-inner.flipped{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;border:0.5px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+.flip-face.back{transform:rotateY(180deg)}
+.boxtag{position:absolute;top:10px;left:12px;font-size:11px;padding:2px 8px;border-radius:20px;border:0.5px solid var(--border);color:var(--ink2);background:var(--bg)}
+.langtag{position:absolute;top:10px;right:12px;font-size:11px;padding:2px 8px;border-radius:20px;background:var(--bg);color:var(--ink3)}
+.wtype{font-size:12px;color:var(--ink3);font-style:italic;margin-bottom:5px}
+.word{font-size:clamp(24px,7vw,36px);font-weight:600;line-height:1.2;margin-bottom:6px}
+.transl{font-size:clamp(22px,6.5vw,32px);font-weight:600;color:var(--accent)}
+.ex{font-size:12px;color:var(--ink2);font-style:italic;margin-top:8px;line-height:1.5;max-width:280px}
+.hint{font-size:12px;color:var(--ink3);margin-top:10px}
+.ans-btns{display:flex;gap:10px;flex-shrink:0}
+.ans-btns button{flex:1;padding:15px;border-radius:12px;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;border:0.5px solid;-webkit-appearance:none;transition:opacity .15s}
+.ans-btns button:active{opacity:.75}
+.ans-btns button:disabled{opacity:.3;cursor:default}
+.btn-wrong{background:#FEF0EE;color:var(--b1);border-color:rgba(196,80,58,.3)}
+.btn-ok{background:#EEF7EE;color:var(--b3);border-color:rgba(91,168,90,.3)}
+.result-box{background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:24px;text-align:center;margin-bottom:12px}
+.result-box .bigicon{font-size:44px;margin-bottom:10px}
+.result-box h2{font-size:20px;font-weight:600;margin-bottom:6px}
+.result-box p{font-size:14px;color:var(--ink2);margin-bottom:14px}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.pill{padding:5px 14px;border-radius:20px;font-size:13px;font-weight:500}
+.pill.ok{background:#EEF7EE;color:var(--b3)}
+.pill.bad{background:#FEF0EE;color:var(--b1)}
+.format-box{background:var(--ink);color:#C8C4C0;border-radius:12px;padding:14px;font-family:'SF Mono',Menlo,monospace;font-size:11px;line-height:1.7;margin-bottom:12px;overflow-x:auto}
+.tip-box{background:rgba(74,127,212,.08);border:0.5px solid rgba(74,127,212,.2);border-radius:12px;padding:14px;margin-bottom:14px}
+.tip-box h3{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.tip-box p{font-size:12px;color:var(--ink2);line-height:1.6;font-style:italic}
+.drop-zone{border:1.5px dashed var(--border);border-radius:12px;padding:20px;text-align:center;cursor:pointer;margin-bottom:10px}
+.drop-zone:active{background:var(--bg)}
+.drop-zone p{font-size:13px;color:var(--ink2)}
+.drop-zone .icon{font-size:28px;margin-bottom:8px}
+textarea{width:100%;height:110px;border:0.5px solid var(--border);border-radius:10px;padding:10px;font-family:'SF Mono',Menlo,monospace;font-size:12px;background:var(--surface);color:var(--ink);resize:none;line-height:1.6;margin-bottom:10px;-webkit-appearance:none}
+textarea:focus{outline:none;border-color:var(--ink)}
+.fb{padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:10px;display:none}
+.fb.ok{display:block;background:#EEF7EE;color:var(--b3)}
+.fb.err{display:block;background:#FEF0EE;color:var(--b1)}
+.tgl-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:0.5px solid var(--border)}
+.tgl-row:last-child{border-bottom:none}
+.tgl-label{font-size:14px}
+.tgl-sub{font-size:12px;color:var(--ink3);margin-top:2px}
+.tgl{position:relative;width:44px;height:26px;flex-shrink:0}
+.tgl input{opacity:0;width:0;height:0;position:absolute}
+.tgl-sl{position:absolute;inset:0;background:var(--border);border-radius:13px;cursor:pointer;transition:background .2s}
+.tgl-sl::before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:white;border-radius:50%;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tgl input:checked+.tgl-sl{background:var(--ink)}
+.tgl input:checked+.tgl-sl::before{transform:translateX(18px)}
+.last-txt{font-size:12px;color:var(--ink3);text-align:center;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav>
+    <h1>Leitner<span>Cards</span></h1>
+    <div class="nav-tabs">
+      <button class="act" id="nb-home" onclick="nav('home')">Accueil</button>
+      <button id="nb-import" onclick="nav('import')">Importer</button>
+      <button id="nb-settings" onclick="nav('settings')">Réglages</button>
+    </div>
+  </nav>
+
+  <div class="scroll">
+
+    <!-- HOME -->
+    <div class="screen on" id="s-home">
+      <div class="boxes" id="boxes-stats"></div>
+      <div class="card">
+        <h2 id="home-title">Session du jour</h2>
+        <p id="home-desc">Chargement…</p>
+        <button class="primary" id="btn-start" onclick="startSession()">Commencer la révision</button>
+        <button class="secondary" onclick="nav('import')">+ Importer des mots</button>
+        <p class="last-txt" id="last-txt"></p>
+      </div>
+      <div class="card">
+        <h2 style="margin-bottom:6px">Progression</h2>
+        <p id="prog-txt" style="font-size:13px;color:var(--ink2)"></p>
+      </div>
+    </div>
+
+    <!-- STUDY -->
+    <div class="screen" id="s-study">
+      <div class="study-hdr">
+        <button class="back-btn" onclick="exitStudy()">&#8592;</button>
+        <div class="pbar"><div class="pfill" id="sprog" style="width:0%"></div></div>
+        <span class="pcnt" id="scnt">0/0</span>
+      </div>
+      <div id="study-area">
+        <div class="flip-outer" id="card-outer" onclick="flipCard()">
+          <div class="flip-inner" id="card-inner">
+            <div class="flip-face front">
+              <span class="boxtag" id="f-boxtag"></span>
+              <span class="langtag" id="f-lang"></span>
+              <div class="wtype" id="f-type"></div>
+              <div class="word" id="f-word"></div>
+              <div class="ex" id="f-ex"></div>
+              <div class="hint">Appuie pour r&#233;v&#233;ler</div>
+            </div>
+            <div class="flip-face back">
+              <span class="langtag" id="b-lang"></span>
+              <div class="wtype" id="b-type"></div>
+              <div class="transl" id="b-transl"></div>
+              <div class="ex" id="b-ex"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ans-btns">
+          <button class="btn-wrong" id="btn-wrong" onclick="answer(false)" disabled>&#10007; &#192; revoir</button>
+          <button class="btn-ok" id="btn-ok" onclick="answer(true)" disabled>&#10003; Je savais</button>
+        </div>
+      </div>
+      <div id="result-area" style="display:none">
+        <div class="result-box">
+          <div class="bigicon" id="r-icon">&#127881;</div>
+          <h2>Session termin&#233;e&nbsp;!</h2>
+          <p id="r-txt"></p>
+          <div class="pills" id="r-pills"></div>
+          <button class="primary" onclick="nav('home')">Retour &#224; l&#8217;accueil</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPORT -->
+    <div class="screen" id="s-import">
+      <h2 style="margin-bottom:6px">Importer des mots</h2>
+      <p style="font-size:13px;color:var(--ink2);margin-bottom:14px">Les nouvelles cartes arrivent en bo&#238;te 1. Format CSV&nbsp;:</p>
+      <div class="format-box">english,french,example,type
+apple,pomme,I eat an apple every day.,noun
+to run,courir,She runs every morning.,verb
+beautiful,beau/belle,What a beautiful day!,adjective</div>
+      <div class="tip-box">
+        <h3>&#128161; Prompt IA &#224; copier</h3>
+        <p>&#171;&nbsp;G&#233;n&#232;re 20 mots anglais sur [TH&#200;ME]. Pour chaque mot&nbsp;: mot anglais, traduction fran&#231;aise, phrase exemple courte en anglais, type grammatical (noun/verb/adjective/adverb). R&#233;ponds uniquement en CSV avec l&#8217;en-t&#234;te&nbsp;: english,french,example,type &mdash; sans guillemets ni explications.&nbsp;&#187;</p>
+      </div>
+      <div class="drop-zone" onclick="document.getElementById('file-in').click()">
+        <input type="file" id="file-in" accept=".csv,.txt" style="display:none" onchange="handleFile(event)">
+        <div class="icon">&#128193;</div>
+        <p>Appuie pour choisir un fichier CSV</p>
+      </div>
+      <p style="text-align:center;font-size:12px;color:var(--ink3);margin-bottom:8px">&#8212; ou colle directement &#8212;</p>
+      <textarea id="csv-in" placeholder="english,french,example,type&#10;apple,pomme,I eat an apple every day.,noun"></textarea>
+      <div class="fb" id="fb"></div>
+      <button class="primary" onclick="doImport()">Importer les cartes</button>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="screen" id="s-settings">
+      <h2 style="margin-bottom:14px">R&#233;glages</h2>
+      <div class="card" style="margin-bottom:12px">
+        <div class="tgl-row">
+          <div><div class="tgl-label">Direction al&#233;atoire</div><div class="tgl-sub">Alterne EN&#8594;FR et FR&#8594;EN</div></div>
+          <label class="tgl"><input type="checkbox" id="t-random" onchange="saveSetting('randomDir',this.checked)"><span class="tgl-sl"></span></label>
+        </div>
+        <div class="tgl-row">
+          <div><div class="tgl-label">Afficher la phrase d&#8217;exemple</div></div>
+          <label class="tgl"><input type="checkbox" id="t-ex" onchange="saveSetting('showEx',this.checked)"><span class="tgl-sl"></span></label>
+        </div>
+        <div class="tgl-row">
+          <div><div class="tgl-label">Type grammatical</div><div class="tgl-sub">noun, verb, adjective&#8230;</div></div>
+          <label class="tgl"><input type="checkbox" id="t-type" onchange="saveSetting('showType',this.checked)"><span class="tgl-sl"></span></label>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:12px">
+        <h2 style="font-size:16px;margin-bottom:6px">Inverser les questions/r&#233;ponses</h2>
+        <p style="font-size:13px;color:var(--ink2);margin-bottom:10px">Inverse la direction par d&#233;faut et remet toutes les cartes en bo&#238;te&nbsp;1.</p>
+        <button class="secondary" onclick="doFlip()">&#8635; Inverser et r&#233;initialiser</button>
+      </div>
+      <div class="card">
+        <h2 style="font-size:16px;color:var(--accent);margin-bottom:10px">Zone danger</h2>
+        <button class="danger" onclick="doReset()">Remettre toutes les cartes en bo&#238;te 1</button>
+        <button class="danger" onclick="doDeleteAll()">Supprimer toutes les cartes</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const INTERVALS=[0,1,2,4,7,14];
+let cards=[];
+let cfg={randomDir:true,showEx:true,showType:true,flipped:false};
+let sess={queue:[],cur:0,correct:0,wrong:0};
+let lastSess=null;
+
+function lsGet(k,def){try{const v=localStorage.getItem(k);return v!==null?JSON.parse(v):def;}catch{return def;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
+
+function load(){
+  cards=lsGet('lc_cards',[]);
+  cfg=Object.assign(cfg,lsGet('lc_cfg',{}));
+  lastSess=lsGet('lc_last',null);
+  syncToggles();
+  renderHome();
+}
+
+function persist(){
+  lsSet('lc_cards',cards);
+  lsSet('lc_cfg',cfg);
+}
+
+function nav(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nav-tabs button').forEach(b=>b.classList.remove('act'));
+  document.getElementById('s-'+id).classList.add('on');
+  document.getElementById('nb-'+id).classList.add('act');
+  if(id==='home')renderHome();
+  if(id==='settings')syncToggles();
+  if(id==='import'){document.getElementById('fb').className='fb';document.getElementById('csv-in').value='';}
+}
+
+function getDue(){
+  const now=Date.now();
+  return cards.filter(c=>!c.nextReview||now>=c.nextReview);
+}
+
+function renderHome(){
+  const counts=[0,0,0,0,0,0];
+  cards.forEach(c=>{if(c.box>=1&&c.box<=5)counts[c.box]++;});
+  const due=getDue();
+  const dueByBox=[0,0,0,0,0,0];
+  due.forEach(c=>dueByBox[c.box]++);
+  const bxColors=['','bx1','bx2','bx3','bx4','bx5'];
+  const labels=['','Bo&#238;te 1','Bo&#238;te 2','Bo&#238;te 3','Bo&#238;te 4','Bo&#238;te 5'];
+  const intervals=['','J+1','J+2','J+4','J+7','J+14'];
+  let html='';
+  for(let i=1;i<=5;i++){
+    const isDue=dueByBox[i]>0;
+    html+=`<div class="bx ${bxColors[i]}${isDue?' due':''}"><div class="n">${counts[i]}</div><div class="l">${labels[i]}<br>${isDue?'<b>'+dueByBox[i]+' dues</b>':intervals[i]}</div></div>`;
+  }
+  document.getElementById('boxes-stats').innerHTML=html;
+  const btn=document.getElementById('btn-start');
+  const desc=document.getElementById('home-desc');
+  if(cards.length===0){desc.textContent='Importe des mots pour commencer.';btn.disabled=true;}
+  else if(due.length===0){desc.textContent="Aucune carte &#224; r&#233;viser aujourd'hui. Reviens demain !";btn.disabled=true;}
+  else{desc.textContent=`${due.length} carte${due.length>1?'s':''} &#224; r&#233;viser aujourd'hui.`;btn.disabled=false;}
+  if(lastSess){
+    const d=new Date(lastSess.date);
+    document.getElementById('last-txt').innerHTML=`Derni&#232;re session&nbsp;: ${d.toLocaleDateString('fr-FR')} &mdash; ${lastSess.correct}&#10003; ${lastSess.wrong}&#10007;`;
+  }
+  const learned=cards.filter(c=>c.box===5).length;
+  const pct=cards.length>0?Math.round(learned/cards.length*100):0;
+  document.getElementById('prog-txt').textContent=cards.length>0?`${learned} / ${cards.length} mots ma&#238;tris&#233;s (bo&#238;te 5) — ${pct}%`:'Aucune carte import&#233;e.';
+}
+
+function startSession(){
+  const due=getDue();
+  if(!due.length)return;
+  sess={queue:[...due].sort(()=>Math.random()-.5),cur:0,correct:0,wrong:0};
+  nav('study');
+  document.getElementById('study-area').style.display='block';
+  document.getElementById('result-area').style.display='none';
+  showCard();
+}
+
+function showCard(){
+  const card=sess.queue[sess.cur];
+  if(!card){endSession();return;}
+  const ci=document.getElementById('card-inner');
+  ci.classList.remove('flipped');
+  document.getElementById('btn-wrong').disabled=true;
+  document.getElementById('btn-ok').disabled=true;
+  const enFirst=cfg.randomDir?Math.random()<.5:!cfg.flipped;
+  card._enFirst=enFirst;
+  const fw=enFirst?card.english:card.french;
+  const bw=enFirst?card.french:card.english;
+  document.getElementById('f-lang').textContent=enFirst?'EN':'FR';
+  document.getElementById('b-lang').textContent=enFirst?'FR':'EN';
+  document.getElementById('f-boxtag').textContent='Bo&#238;te '+card.box;
+  document.getElementById('f-type').textContent=cfg.showType&&card.type?card.type:'';
+  document.getElementById('b-type').textContent=cfg.showType&&card.type?card.type:'';
+  document.getElementById('f-word').textContent=fw;
+  document.getElementById('b-transl').textContent=bw;
+  document.getElementById('f-ex').textContent=cfg.showEx&&card.example?card.example:'';
+  document.getElementById('b-ex').textContent='';
+  const tot=sess.queue.length;
+  document.getElementById('sprog').style.width=(sess.cur/tot*100)+'%';
+  document.getElementById('scnt').textContent=sess.cur+'/'+tot;
+}
+
+function flipCard(){
+  const ci=document.getElementById('card-inner');
+  if(ci.classList.contains('flipped'))return;
+  ci.classList.add('flipped');
+  document.getElementById('btn-wrong').disabled=false;
+  document.getElementById('btn-ok').disabled=false;
+}
+
+function answer(correct){
+  const card=sess.queue[sess.cur];
+  if(correct){sess.correct++;card.box=Math.min(card.box+1,5);}
+  else{sess.wrong++;card.box=1;}
+  card.nextReview=Date.now()+INTERVALS[card.box]*86400000;
+  persist();
+  sess.cur++;
+  if(sess.cur>=sess.queue.length)endSession();
+  else showCard();
+}
+
+function endSession(){
+  lastSess={date:Date.now(),correct:sess.correct,wrong:sess.wrong};
+  lsSet('lc_last',lastSess);
+  document.getElementById('study-area').style.display='none';
+  document.getElementById('result-area').style.display='block';
+  const tot=sess.queue.length;
+  document.getElementById('r-txt').textContent=tot+' carte'+(tot>1?'s':'')+' r&#233;vis&#233;e'+(tot>1?'s':'');
+  document.getElementById('r-pills').innerHTML=`<span class="pill ok">&#10003; ${sess.correct} correctes</span><span class="pill bad">&#10007; ${sess.wrong} &#224; revoir</span>`;
+  document.getElementById('r-icon').textContent=sess.correct>=tot*.8?'&#127942;':sess.correct>=tot*.5?'&#128077;':'&#128170;';
+  document.getElementById('sprog').style.width='100%';
+  document.getElementById('scnt').textContent=tot+'/'+tot;
+}
+
+function exitStudy(){nav('home');}
+
+function parseCSV(txt){
+  const lines=txt.trim().split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('#'));
+  if(!lines.length)throw new Error('Fichier vide.');
+  let start=0;
+  if(lines[0].toLowerCase().includes('english')||lines[0].toLowerCase().includes('french'))start=1;
+  const added=[];
+  for(let i=start;i<lines.length;i++){
+    const p=lines[i].split(',').map(s=>s.trim().replace(/^["']|["']$/g,''));
+    if(p.length<2||!p[0]||!p[1])continue;
+    if(cards.find(c=>c.english.toLowerCase()===p[0].toLowerCase()))continue;
+    added.push({english:p[0],french:p[1],example:p[2]||'',type:p[3]||'',box:1,nextReview:Date.now()});
+  }
+  return added;
+}
+
+function doImport(){
+  const txt=document.getElementById('csv-in').value;
+  const fb=document.getElementById('fb');
+  try{
+    const added=parseCSV(txt);
+    if(!added.length){fb.className='fb err';fb.textContent='Aucune carte valide (ou doublons). V&#233;rifier le format.';return;}
+    cards.push(...added);persist();
+    fb.className='fb ok';
+    fb.textContent='&#10003; '+added.length+' carte'+(added.length>1?'s':'')+' import&#233;e'+(added.length>1?'s':'')+' !';
+    document.getElementById('csv-in').value='';
+  }catch(e){fb.className='fb err';fb.textContent='Erreur : '+e.message;}
+}
+
+function handleFile(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{document.getElementById('csv-in').value=ev.target.result;};
+  r.readAsText(f,'UTF-8');
+}
+
+function syncToggles(){
+  document.getElementById('t-random').checked=cfg.randomDir;
+  document.getElementById('t-ex').checked=cfg.showEx;
+  document.getElementById('t-type').checked=cfg.showType;
+}
+
+function saveSetting(k,v){cfg[k]=v;persist();}
+
+function doFlip(){
+  if(!confirm('Inverser la direction et remettre toutes les cartes en bo&#238;te 1 ?'))return;
+  cfg.flipped=!cfg.flipped;cards.forEach(c=>{c.box=1;c.nextReview=Date.now();});persist();
+  alert('Direction invers&#233;e. Toutes les bo&#238;tes r&#233;initialis&#233;es.');renderHome();
+}
+
+function doReset(){
+  if(!confirm('Remettre toutes les cartes en bo&#238;te 1 ?'))return;
+  cards.forEach(c=>{c.box=1;c.nextReview=Date.now();});persist();renderHome();
+}
+
+function doDeleteAll(){
+  if(!confirm('Supprimer TOUTES les cartes ? Irr&#233;versible.'))return;
+  cards=[];persist();renderHome();
+}
+
+load();
+</script>
+</body>
+</html>
